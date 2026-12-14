@@ -1,6 +1,6 @@
-- [ ] https://twardoch.github.io/ringtwice/gmail/ returns 404 while other pages work 
+- [ ] https://twardoch.github.io/ringtwice/gmail/ returns 404 while other pages work
 
-- [ ] THIS: 
+- [ ] THIS:
 
 ```
 [08:32:42] $ ./build.sh
@@ -72,4 +72,3 @@ No fixes available (2 hidden fixes can be enabled with the `--unsafe-fixes` opti
 ~/Developer/github2/twardoch/pub/ringtwice (main)
 [08:34:03] $
 ```
-

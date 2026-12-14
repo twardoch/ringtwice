@@ -5,6 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 `ringtwice` is a Python 3.13 Fire CLI tool that:
+
 - Connects to GMail (preferred) or IMAP mailboxes
 - Searches/filters emails by query, date range, sender, recipient, subject
 - Minifies emails (strips HTML, signatures, old quotations)
@@ -31,7 +32,7 @@ pytest --cov=src --cov-report=term-missing --cov-fail-under=80
 uv run ringtwice --help
 ```
 
-You can also run `./build.sh` 
+You can also run `./build.sh`
 
 ## Project Layout
 
@@ -71,6 +72,7 @@ ringtwice/
 ## Configuration
 
 Config file uses TOML format with environment variables for secrets:
+
 - API endpoint (e.g., `https://api.cerebras.ai/v1`)
 - API key (from env var)
 - Model name and max context length
@@ -79,6 +81,7 @@ Config file uses TOML format with environment variables for secrets:
 ## CLI Interface
 
 Key flags:
+
 - `--parse-query` - LLM prompt to apply to emails
 - `--search-query` - Email search text
 - `--thread` - Retrieve full threads vs individual emails
@@ -90,7 +93,7 @@ Key flags:
 
 Output naming: `YYMMDD-HHMMSS-SENDEREMAIL-THREADSUBJECT.jsonl` (slugified)
 
----
+______________________________________________________________________
 
 ## Development Guidelines
 

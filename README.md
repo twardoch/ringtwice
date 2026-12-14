@@ -21,9 +21,9 @@ ringtwice ask "Extract all action items and deadlines" --max-emails 5
 ## How it works
 
 1. **Fetch** — Connects to Gmail (via OAuth2) or any IMAP server. Supports folder selection, date ranges, sender/recipient/subject filters, and full thread retrieval.
-2. **Scrub** — Drops HTML markup, quoted replies, and signatures. This matters: LLM context windows are expensive. Clean text means fewer tokens and better results.
-3. **Parse** — Sends the clean text plus your prompt to the LLM (OpenAI, Ollama, vLLM, Cerebras, any OpenAI-compatible endpoint).
-4. **Dump** — Saves each response as a JSONL file named `YYMMDD-HHMMSS-SENDEREMAIL-THREADSUBJECT.jsonl`.
+1. **Scrub** — Drops HTML markup, quoted replies, and signatures. This matters: LLM context windows are expensive. Clean text means fewer tokens and better results.
+1. **Parse** — Sends the clean text plus your prompt to the LLM (OpenAI, Ollama, vLLM, Cerebras, any OpenAI-compatible endpoint).
+1. **Dump** — Saves each response as a JSONL file named `YYMMDD-HHMMSS-SENDEREMAIL-THREADSUBJECT.jsonl`.
 
 ## Configuration
 
@@ -127,30 +127,30 @@ src/ringtwice/
 
 ## Dependencies
 
-| Package | Purpose |
-|---------|---------|
-| `imap-tools` | IMAP access |
-| `google-api-python-client` | Gmail API |
-| `google-auth-oauthlib` | Gmail OAuth2 |
-| `html2text` | HTML → plain text |
-| `mail-parser-reply` | Quote and signature removal |
-| `openai` | LLM client (supports custom `base_url`) |
-| `semantic-text-splitter` + `tiktoken` | Token-aware chunking |
-| `pydantic` | Config validation |
-| `tenacity` | Retry logic |
-| `fire` | CLI |
+| Package                               | Purpose                                 |
+| ------------------------------------- | --------------------------------------- |
+| `imap-tools`                          | IMAP access                             |
+| `google-api-python-client`            | Gmail API                               |
+| `google-auth-oauthlib`                | Gmail OAuth2                            |
+| `html2text`                           | HTML → plain text                       |
+| `mail-parser-reply`                   | Quote and signature removal             |
+| `openai`                              | LLM client (supports custom `base_url`) |
+| `semantic-text-splitter` + `tiktoken` | Token-aware chunking                    |
+| `pydantic`                            | Config validation                       |
+| `tenacity`                            | Retry logic                             |
+| `fire`                                | CLI                                     |
 
 ## Docs
 
-| Guide | Contents |
-|-------|----------|
-| [Installation](https://twardoch.github.io/ringtwice/installation/) | Setup and requirements |
-| [Gmail Setup](https://twardoch.github.io/ringtwice/gmail/) | OAuth2 credential creation |
-| [IMAP Quickstart](https://twardoch.github.io/ringtwice/imap/) | IMAP provider setup |
-| [CLI Usage](https://twardoch.github.io/ringtwice/cli/) | All flags with examples |
+| Guide                                                                | Contents                               |
+| -------------------------------------------------------------------- | -------------------------------------- |
+| [Installation](https://twardoch.github.io/ringtwice/installation/)   | Setup and requirements                 |
+| [Gmail Setup](https://twardoch.github.io/ringtwice/gmail/)           | OAuth2 credential creation             |
+| [IMAP Quickstart](https://twardoch.github.io/ringtwice/imap/)        | IMAP provider setup                    |
+| [CLI Usage](https://twardoch.github.io/ringtwice/cli/)               | All flags with examples                |
 | [Configuration](https://twardoch.github.io/ringtwice/configuration/) | Config file and JSONL schema reference |
-| [Python API](https://twardoch.github.io/ringtwice/python-api/) | Library usage |
-| [Development](https://twardoch.github.io/ringtwice/development/) | Tests and contributing |
+| [Python API](https://twardoch.github.io/ringtwice/python-api/)       | Library usage                          |
+| [Development](https://twardoch.github.io/ringtwice/development/)     | Tests and contributing                 |
 
 ## License
 

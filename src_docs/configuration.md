@@ -19,7 +19,7 @@ This returns:
 Place your `config.toml` in that directory, or pass `--config-file <path>` to
 override the location for any run.
 
----
+______________________________________________________________________
 
 ## Full configuration example
 
@@ -42,51 +42,51 @@ username = "${WORK_EMAIL}"
 password = "${WORK_PASSWORD}"
 ```
 
----
+______________________________________________________________________
 
 ## `[llm]` section reference
 
 All fields are required unless a default is noted.
 
-| Key | Type | Default | Description |
-|---|---|---|---|
-| `endpoint` | string | — | Base URL of the OpenAI-compatible API (e.g. `https://api.openai.com/v1` or `https://api.cerebras.ai/v1`) |
-| `api_key` | string | — | API key for authentication. Use `${MY_KEY}` to read from an env var |
-| `model` | string | — | Model identifier as the provider expects it (e.g. `gpt-4o`, `llama-3.1-70b`) |
-| `max_context` | integer | `8192` | Maximum token budget for a single LLM call. ringtwice reserves ~1 000 tokens for the prompt and splits the email body into chunks that fit the remainder |
+| Key           | Type    | Default | Description                                                                                                                                              |
+| ------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `endpoint`    | string  | —       | Base URL of the OpenAI-compatible API (e.g. `https://api.openai.com/v1` or `https://api.cerebras.ai/v1`)                                                 |
+| `api_key`     | string  | —       | API key for authentication. Use `${MY_KEY}` to read from an env var                                                                                      |
+| `model`       | string  | —       | Model identifier as the provider expects it (e.g. `gpt-4o`, `llama-3.1-70b`)                                                                             |
+| `max_context` | integer | `8192`  | Maximum token budget for a single LLM call. ringtwice reserves ~1 000 tokens for the prompt and splits the email body into chunks that fit the remainder |
 
 ### Choosing `max_context`
 
 Set this to the model's actual context window minus a comfortable safety
-margin.  If emails are silently truncated or you see `context_length_exceeded`
-errors, lower `max_context`.  Common values:
+margin. If emails are silently truncated or you see `context_length_exceeded`
+errors, lower `max_context`. Common values:
 
-| Model family | Recommended `max_context` |
-|---|---|
-| GPT-4o / GPT-4 Turbo | 100000 |
-| GPT-3.5 Turbo | 14000 |
-| Llama 3 70B (Cerebras) | 8192 |
-| Mistral 7B | 4096 |
-| Ollama local models | 4096 |
+| Model family           | Recommended `max_context` |
+| ---------------------- | ------------------------- |
+| GPT-4o / GPT-4 Turbo   | 100000                    |
+| GPT-3.5 Turbo          | 14000                     |
+| Llama 3 70B (Cerebras) | 8192                      |
+| Mistral 7B             | 4096                      |
+| Ollama local models    | 4096                      |
 
----
+______________________________________________________________________
 
 ## `[mailbox.<name>]` section reference
 
 Each mailbox block has a name (e.g. `[mailbox.personal]`) that is used with
-the `--boxes` flag.  You may define as many mailboxes as you like.
+the `--boxes` flag. You may define as many mailboxes as you like.
 
 ### Common fields
 
-| Key | Type | Required | Description |
-|---|---|---|---|
-| `type` | `"gmail"` or `"imap"` | Yes | Backend to use |
+| Key    | Type                  | Required | Description    |
+| ------ | --------------------- | -------- | -------------- |
+| `type` | `"gmail"` or `"imap"` | Yes      | Backend to use |
 
 ### Gmail-specific fields (`type = "gmail"`)
 
-| Key | Type | Default | Description |
-|---|---|---|---|
-| `credentials_file` | path string | — | Path to the OAuth client secrets JSON downloaded from Google Cloud Console.  Relative paths are resolved from the config directory |
+| Key                | Type        | Default | Description                                                                                                                       |
+| ------------------ | ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `credentials_file` | path string | —       | Path to the OAuth client secrets JSON downloaded from Google Cloud Console. Relative paths are resolved from the config directory |
 
 See [Gmail Setup](gmail.md) for how to obtain this file.
 
@@ -98,12 +98,12 @@ credentials_file = "gmail_credentials.json"
 
 ### IMAP-specific fields (`type = "imap"`)
 
-| Key | Type | Default | Description |
-|---|---|---|---|
-| `host` | string | — | IMAP server hostname |
-| `port` | integer | `993` | IMAP port (993 = IMAPS/TLS; 143 = plain/STARTTLS) |
-| `username` | string | — | Login username (usually the full email address) |
-| `password` | string | — | Login password or app-specific password |
+| Key        | Type    | Default | Description                                       |
+| ---------- | ------- | ------- | ------------------------------------------------- |
+| `host`     | string  | —       | IMAP server hostname                              |
+| `port`     | integer | `993`   | IMAP port (993 = IMAPS/TLS; 143 = plain/STARTTLS) |
+| `username` | string  | —       | Login username (usually the full email address)   |
+| `password` | string  | —       | Login password or app-specific password           |
 
 See [IMAP Quickstart](imap.md) for provider-specific notes.
 
@@ -116,12 +116,12 @@ username = "${WORK_EMAIL}"
 password = "${WORK_PASSWORD}"
 ```
 
----
+______________________________________________________________________
 
 ## Environment variable interpolation
 
 Any `${VAR_NAME}` token in `config.toml` is replaced with the matching
-environment variable at load time.  Lines beginning with `#` are skipped so
+environment variable at load time. Lines beginning with `#` are skipped so
 you can comment freely without accidental substitution.
 
 Load a `.env` file automatically by placing it in the same directory as
@@ -138,7 +138,7 @@ WORK_PASSWORD=s3cr3t
 If a referenced variable is not set, ringtwice raises a `ValueError` with
 the variable name so you know exactly what is missing.
 
----
+______________________________________________________________________
 
 ## Using the config command
 
@@ -151,8 +151,8 @@ ringtwice config
 This prints:
 
 1. The resolved config file path
-2. The fully-interpolated config as JSON (secrets visible — don't share the output)
-3. A connectivity check for each mailbox showing OK or the error
+1. The fully-interpolated config as JSON (secrets visible — don't share the output)
+1. A connectivity check for each mailbox showing OK or the error
 
 Use a specific config file:
 
@@ -160,12 +160,12 @@ Use a specific config file:
 ringtwice config --config-file ./my-config.toml
 ```
 
----
+______________________________________________________________________
 
 ## JSONL output schema
 
 ringtwice writes one JSONL file per email (or per batch) under
-`output/<timestamp>/`.  Each line is a self-contained JSON object.
+`output/<timestamp>/`. Each line is a self-contained JSON object.
 
 ### Single-email record
 
@@ -223,26 +223,28 @@ The record contains an `emails` array instead of a single `email` object:
 
 ### Field reference
 
-| Path | Type | Description |
-|---|---|---|
-| `email.uid` | string | Provider-specific message ID |
-| `email.subject` | string | Subject header (may be empty for some automated messages) |
-| `email.sender` | string | `From:` header value, may include display name |
-| `email.recipients` | string[] | `To:` header split on commas |
-| `email.date` | ISO 8601 string | Message date with timezone offset when available |
-| `emails` | object[] | Present instead of `email` in batch mode; same fields per item |
-| `response.content` | string | Raw text returned by the LLM |
-| `response.model` | string | Model name echoed back by the API |
-| `response.usage_prompt_tokens` | integer | Tokens consumed by the prompt + email content |
-| `response.usage_completion_tokens` | integer | Tokens in the LLM reply |
-| `timestamp` | ISO 8601 string | Wall-clock time when the record was written |
+| Path                               | Type            | Description                                                    |
+| ---------------------------------- | --------------- | -------------------------------------------------------------- |
+| `email.uid`                        | string          | Provider-specific message ID                                   |
+| `email.subject`                    | string          | Subject header (may be empty for some automated messages)      |
+| `email.sender`                     | string          | `From:` header value, may include display name                 |
+| `email.recipients`                 | string[]        | `To:` header split on commas                                   |
+| `email.date`                       | ISO 8601 string | Message date with timezone offset when available               |
+| `emails`                           | object[]        | Present instead of `email` in batch mode; same fields per item |
+| `response.content`                 | string          | Raw text returned by the LLM                                   |
+| `response.model`                   | string          | Model name echoed back by the API                              |
+| `response.usage_prompt_tokens`     | integer         | Tokens consumed by the prompt + email content                  |
+| `response.usage_completion_tokens` | integer         | Tokens in the LLM reply                                        |
+| `timestamp`                        | ISO 8601 string | Wall-clock time when the record was written                    |
 
 !!! tip "Parsing JSONL"
-    Read output files with standard tools:
-    ```bash
-    # Pretty-print each record
-    jq '.' output/240715-110322/*.jsonl
+Read output files with standard tools:
+\`\`\`bash
+\# Pretty-print each record
+jq '.' output/240715-110322/\*.jsonl
 
-    # Extract just the LLM responses
-    jq -r '.response.content' output/240715-110322/*.jsonl
-    ```
+````
+# Extract just the LLM responses
+jq -r '.response.content' output/240715-110322/*.jsonl
+```
+````

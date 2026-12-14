@@ -49,9 +49,9 @@ tests/
 ## Adding a new email backend
 
 1. Create a class inheriting from `MailboxBackend` in `mailbox.py`
-2. Implement `search()`, `get_thread()`, and `close()` methods
-3. Add the type to `MailboxConfig` and `create_backend()` factory
-4. Write tests
+1. Implement `search()`, `get_thread()`, and `close()` methods
+1. Add the type to `MailboxConfig` and `create_backend()` factory
+1. Write tests
 
 ## Key dependencies
 

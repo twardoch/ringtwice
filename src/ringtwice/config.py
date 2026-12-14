@@ -46,7 +46,9 @@ class Config(BaseModel):
         path = config_path or get_default_config_path()
         path = Path(path).expanduser().resolve()
         if not path.exists():
-            raise FileNotFoundError(f"Missing config file: {path}. Create it at ~/.config/ringtwice/config.toml, or pass --config-file <path>.")
+            raise FileNotFoundError(
+                f"Missing config file: {path}. Create it at ~/.config/ringtwice/config.toml, or pass --config-file <path>."
+            )
 
         config_dir = path.parent
 
@@ -81,7 +83,9 @@ def interpolate_env_vars(text: str) -> str:
         var_name = match.group(1)
         value = os.environ.get(var_name)
         if value is None:
-            raise ValueError(f"Missing environment variable: {var_name}. Export it or add it to your .env file.")
+            raise ValueError(
+                f"Missing environment variable: {var_name}. Export it or add it to your .env file."
+            )
         return value
 
     # Process line by line, skipping comments

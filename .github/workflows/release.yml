@@ -1,18 +1,14 @@
 name: Release
-
 on:
   push:
     tags:
       - "v*"
-
 permissions:
   contents: write
   id-token: write
-
 env:
   FORCE_COLOR: "1"
   UV_SYSTEM_PYTHON: "1"
-
 jobs:
   build:
     name: Build Package
@@ -21,55 +17,44 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Install uv
         uses: astral-sh/setup-uv@v4
         with:
           enable-cache: true
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
       - name: Build package
         run: uv build
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
-
   test:
     name: Test Built Package
     needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Install uv
         uses: astral-sh/setup-uv@v4
         with:
           enable-cache: true
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-
       - name: Install built package
         run: uv pip install dist/*.whl
-
       - name: Test CLI
         run: ringtwice --help
-
   publish-pypi:
     name: Publish to PyPI
     needs: [build, test]
@@ -83,12 +68,10 @@ jobs:
         with:
           name: dist
           path: dist/
-
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
-
   github-release:
     name: Create GitHub Release
     needs: [build, test]
@@ -97,13 +80,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-
       - name: Generate changelog
         id: changelog
         run: |
@@ -120,7 +101,6 @@ jobs:
           # Save to file for multiline output
           echo "$CHANGELOG" > changelog.txt
           echo "changelog_file=changelog.txt" >> $GITHUB_OUTPUT
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:

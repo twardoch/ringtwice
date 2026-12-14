@@ -26,7 +26,9 @@ def make_email(
     )
 
 
-def make_response(content: str = "This is a meaningful response with enough content") -> LLMResponse:
+def make_response(
+    content: str = "This is a meaningful response with enough content",
+) -> LLMResponse:
     """Helper to create test responses."""
     return LLMResponse(
         content=content,

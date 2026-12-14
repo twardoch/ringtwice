@@ -10,23 +10,23 @@ The `PROMPT` is the instruction sent to the LLM along with each email's content.
 
 ## Options
 
-| Flag | Description |
-|------|-------------|
-| `--search-query` | Email search text (Gmail syntax or IMAP TEXT search) |
-| `--folders` | Comma-separated folders/labels to search (defaults to INBOX) |
-| `--in-sent` | Shortcut for `--folders sent` |
-| `--date-from` | Filter emails after this date (YYYY-MM-DD) |
-| `--date-to` | Filter emails before this date (YYYY-MM-DD) |
-| `--sender` | Filter by sender address/name (comma-separated allowed) |
-| `--recipient` | Filter by recipient address/name (comma-separated allowed) |
-| `--subject` | Filter by subject line |
-| `--max-emails` | Maximum number of emails to process |
-| `--thread` | Retrieve full email threads instead of individual emails |
-| `--batch` | Combine multiple emails into single LLM requests |
-| `--batch-size` | Number of emails per batch (default: fit to context) |
-| `--boxes` | Mailbox names to search (from config) |
-| `--output-dir` | Output directory (default: `./output/YYMMDD-HHMMSS`) |
-| `--config-file` | Path to config file (default: `~/.config/ringtwice/config.toml`) |
+| Flag             | Description                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| `--search-query` | Email search text (Gmail syntax or IMAP TEXT search)             |
+| `--folders`      | Comma-separated folders/labels to search (defaults to INBOX)     |
+| `--in-sent`      | Shortcut for `--folders sent`                                    |
+| `--date-from`    | Filter emails after this date (YYYY-MM-DD)                       |
+| `--date-to`      | Filter emails before this date (YYYY-MM-DD)                      |
+| `--sender`       | Filter by sender address/name (comma-separated allowed)          |
+| `--recipient`    | Filter by recipient address/name (comma-separated allowed)       |
+| `--subject`      | Filter by subject line                                           |
+| `--max-emails`   | Maximum number of emails to process                              |
+| `--thread`       | Retrieve full email threads instead of individual emails         |
+| `--batch`        | Combine multiple emails into single LLM requests                 |
+| `--batch-size`   | Number of emails per batch (default: fit to context)             |
+| `--boxes`        | Mailbox names to search (from config)                            |
+| `--output-dir`   | Output directory (default: `./output/YYMMDD-HHMMSS`)             |
+| `--config-file`  | Path to config file (default: `~/.config/ringtwice/config.toml`) |
 
 ## Examples
 

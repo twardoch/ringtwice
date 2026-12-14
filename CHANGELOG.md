@@ -3,7 +3,7 @@
 All notable changes to ringtwice are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
----
+______________________________________________________________________
 
 ## [Unreleased]
 
@@ -42,7 +42,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `test_resolve_missing_mailbox_raises` regex now matches
   `"Unknown mailbox requested"`
 
----
+______________________________________________________________________
 
 ## [1.1.6] — 2026-05-17
 

@@ -76,7 +76,9 @@ def resolve_mailboxes(
     names = requested or [next(iter(config.mailbox))]
     missing = [name for name in names if name not in config.mailbox]
     if missing:
-        raise ValueError(f"Unknown mailbox requested: {', '.join(missing)}. Check your config TOML for valid mailbox names.")
+        raise ValueError(
+            f"Unknown mailbox requested: {', '.join(missing)}. Check your config TOML for valid mailbox names."
+        )
     return [(name, config.mailbox[name]) for name in names]
 
 
@@ -199,7 +201,7 @@ def process_emails_batch(
 
 def run_ask(params: AskParams, callbacks: RunCallbacks | None = None) -> Path:
     """Execute the core extraction loop synchronously.
-    
+
     Pulls emails, builds prompts, fires LLM queries, and writes JSONL outputs.
     Returns the path where results are saved.
     """
@@ -301,8 +303,8 @@ async def run_ask_async(
     params: AskParams, callbacks: AsyncRunCallbacks | None = None
 ) -> tuple[Path, PipelineStats]:
     """Execute the extraction loop asynchronously.
-    
-    Streams emails into a producer-consumer pipeline so LLM processing 
+
+    Streams emails into a producer-consumer pipeline so LLM processing
     starts before fetching finishes. Maximizes throughput.
 
     Returns:
@@ -367,7 +369,7 @@ def run_ask_with_pipeline(
     params: AskParams, callbacks: AsyncRunCallbacks | None = None
 ) -> tuple[Path, PipelineStats]:
     """Wrap run_ask_async for synchronous callers.
-    
+
     Use this to get concurrent throughput benefits without adopting asyncio.
     """
     return asyncio.run(run_ask_async(params, callbacks))

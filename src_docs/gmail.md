@@ -7,29 +7,31 @@ This guide walks you through setting up Gmail access for ringtwice. It takes abo
 ringtwice uses the Gmail API with OAuth 2.0. You'll create a "project" in Google Cloud Console, enable the Gmail API, and download a credentials file. On first run, ringtwice opens your browser to authorize access.
 
 !!! info "Privacy & Security"
-    Your credentials never leave your computer. `ringtwice` only requests read-only access to your email.
+Your credentials never leave your computer. `ringtwice` only requests read-only access to your email.
 
----
+______________________________________________________________________
 
 ## Step 1: Create a Google Cloud Project
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
 
-2. Sign in with the Google account that has the Gmail you want to access
+1. Sign in with the Google account that has the Gmail you want to access
 
-3. Click the project dropdown at the top (next to "Google Cloud"):
+1. Click the project dropdown at the top (next to "Google Cloud"):
+
    - If you see "Select a project", click it
    - Click **New Project** (top right of the popup)
 
-4. Fill in:
+1. Fill in:
+
    - **Project name**: `ringtwice` (or anything you like)
    - **Organization**: Leave as "No organization" for personal accounts
 
-5. Click **Create**
+1. Click **Create**
 
-6. Wait a few seconds, then click **Select Project** in the notification, or select it from the project dropdown
+1. Wait a few seconds, then click **Select Project** in the notification, or select it from the project dropdown
 
----
+______________________________________________________________________
 
 ## Step 2: Enable the Gmail API
 
@@ -37,11 +39,11 @@ ringtwice uses the Gmail API with OAuth 2.0. You'll create a "project" in Google
 
    Or navigate manually: **Menu (☰)** → **APIs & Services** → **Library** → search "Gmail API"
 
-2. Make sure your project is selected (check the dropdown at the top)
+1. Make sure your project is selected (check the dropdown at the top)
 
-3. Click **Enable**
+1. Click **Enable**
 
----
+______________________________________________________________________
 
 ## Step 3: Configure OAuth (Branding)
 
@@ -51,47 +53,49 @@ This tells Google what your "app" is. Since you're the only user, this is just f
 
    Or: Search "oauth" in the console search bar
 
-2. If prompted to configure, click **Get Started**
+1. If prompted to configure, click **Get Started**
 
-3. Fill in the **Branding** information:
+1. Fill in the **Branding** information:
+
    - **App name**: `ringtwice`
    - **User support email**: Select your email from dropdown
    - **App logo**: Skip (leave empty)
    - **App domain**: Skip all fields (leave empty)
    - **Developer contact information**: Enter your email address
 
-4. Click **Save and Continue** (or just **Save**)
+1. Click **Save and Continue** (or just **Save**)
 
 You should now see the **OAuth Overview** page with "OAuth configuration created!" message.
 
----
+______________________________________________________________________
 
 ## Step 4: Configure Audience (Scopes & Test Users)
 
 1. In the left sidebar, click **Audience**
 
-2. Under **User type**, select **External** (required for personal @gmail.com accounts)
+1. Under **User type**, select **External** (required for personal @gmail.com accounts)
 
-3. Click **Save**
+1. Click **Save**
 
 ### Add Scopes
 
 1. In the left sidebar, click **Data Access**
 
-2. Click **Add or Remove Scopes**
+1. Click **Add or Remove Scopes**
 
-3. In the filter/search box, type: `gmail.readonly`
+1. In the filter/search box, type: `gmail.readonly`
 
-4. Check the box next to:
+1. Check the box next to:
 
    ```text
    https://www.googleapis.com/auth/gmail.readonly
    ```
+
    (Description: "View your email messages and settings")
 
-5. Click **Update**
+1. Click **Update**
 
-6. Click **Save**
+1. Click **Save**
 
 ### Add Test Users
 
@@ -99,15 +103,15 @@ Since your app is in "Testing" mode, only listed test users can authorize it.
 
 1. In the left sidebar, click **Audience**
 
-2. Scroll down to **Test users**
+1. Scroll down to **Test users**
 
-3. Click **Add Users**
+1. Click **Add Users**
 
-4. Enter **your Gmail address** (the one you want ringtwice to access)
+1. Enter **your Gmail address** (the one you want ringtwice to access)
 
-5. Click **Save**
+1. Click **Save**
 
----
+______________________________________________________________________
 
 ## Step 5: Create OAuth Client
 
@@ -115,19 +119,19 @@ Now create the actual credentials file that ringtwice uses.
 
 1. In the left sidebar, click **Clients**
 
-2. Click **Create Client** (or **Create OAuth client**)
+1. Click **Create Client** (or **Create OAuth client**)
 
-3. **Application type**: Select **Desktop app**
+1. **Application type**: Select **Desktop app**
 
-4. **Name**: `ringtwice` (or anything)
+1. **Name**: `ringtwice` (or anything)
 
-5. Click **Create**
+1. Click **Create**
 
-6. A popup appears with your client ID. Click **Download JSON**
+1. A popup appears with your client ID. Click **Download JSON**
 
-7. **Save this file** - you can only download it once!
+1. **Save this file** - you can only download it once!
 
----
+______________________________________________________________________
 
 ## Step 6: Install the Credentials File
 
@@ -158,7 +162,7 @@ mv ~/Downloads/client_secret_*.json ~/.config/ringtwice/gmail_credentials.json
 Move-Item ~\Downloads\client_secret_*.json $env:APPDATA\ringtwice\gmail_credentials.json
 ```
 
----
+______________________________________________________________________
 
 ## Step 7: Configure ringtwice
 
@@ -176,7 +180,7 @@ type = "gmail"
 credentials_file = "gmail_credentials.json"  # Just the filename - same directory as config
 ```
 
----
+______________________________________________________________________
 
 ## Step 8: First Run
 
@@ -187,16 +191,16 @@ uv run ringtwice ask "Summarize this email" --max-emails 1
 **What happens:**
 
 1. Your default browser opens to Google's authorization page
-2. Select your Google account
-3. You'll see a warning: "Google hasn't verified this app"
+1. Select your Google account
+1. You'll see a warning: "Google hasn't verified this app"
    - Click **Continue** (it's your own app)
-4. Grant permission to "View your email messages and settings"
-5. Browser shows "The authentication flow has completed"
-6. Return to terminal - ringtwice is now running
+1. Grant permission to "View your email messages and settings"
+1. Browser shows "The authentication flow has completed"
+1. Return to terminal - ringtwice is now running
 
 A token file (`gmail_token.json`) is saved in your config directory. Future runs won't need the browser.
 
----
+______________________________________________________________________
 
 ## Troubleshooting
 
@@ -219,9 +223,11 @@ A token file (`gmail_token.json`) is saved in your config directory. Future runs
 **Two options:**
 
 1. **Live with it**: Just re-authorize weekly when prompted. ringtwice will open your browser automatically.
+
    > **Note:** Just run the command again if it fails with an auth error.
 
-2. **Publish the app**: Go to OAuth consent screen → **Publishing status** → **Publish App**.
+1. **Publish the app**: Go to OAuth consent screen → **Publishing status** → **Publish App**.
+
    - For personal use with just the `gmail.readonly` scope, Google typically doesn't require verification.
    - Tokens will then last until you revoke access.
 
@@ -230,9 +236,10 @@ A token file (`gmail_token.json`) is saved in your config directory. Future runs
 **Cause**: Google sometimes blocks apps that haven't been verified.
 
 **Fix**: Since this is your own app for personal use:
+
 1. Go to OAuth consent screen
-2. Click **Publish App**
-3. Confirm the prompt
+1. Click **Publish App**
+1. Confirm the prompt
 
 ### Can't find the downloaded JSON file
 
@@ -240,7 +247,7 @@ A token file (`gmail_token.json`) is saved in your config directory. Future runs
 
 **Fix**: Delete the OAuth client and create a new one (Step 4).
 
----
+______________________________________________________________________
 
 ## Security Notes
 
@@ -249,15 +256,15 @@ A token file (`gmail_token.json`) is saved in your config directory. Future runs
 - **Scopes**: ringtwice only requests `gmail.readonly` - it cannot send, delete, or modify emails.
 - **Local only**: All processing happens on your machine. Emails are sent to your configured LLM endpoint.
 
----
+______________________________________________________________________
 
 ## Revoking Access
 
 To remove ringtwice's access to your Gmail:
 
 1. Go to [Google Account Security](https://myaccount.google.com/security)
-2. Scroll to "Third-party apps with account access"
-3. Click **ringtwice**
-4. Click **Remove Access**
+1. Scroll to "Third-party apps with account access"
+1. Click **ringtwice**
+1. Click **Remove Access**
 
 Or simply delete the `gmail_token.json` file from your config directory.

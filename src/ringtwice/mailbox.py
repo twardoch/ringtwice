@@ -147,7 +147,7 @@ class IMAPBackend(MailboxBackend):
 
     def get_thread(self, email: Email) -> list[Email]:
         """Fake thread support for IMAP by returning the email alone.
-        
+
         IMAP threading relies on server-side capabilities not guaranteed to exist.
         """
         return [email]
@@ -223,6 +223,7 @@ class GmailBackend(MailboxBackend):
         page_token: str | None = None
 
         while True:
+
             def _list_messages(token: str | None = page_token) -> dict[str, Any]:
                 params: dict[str, Any] = {"userId": "me", "q": query}
                 if token:
@@ -233,10 +234,12 @@ class GmailBackend(MailboxBackend):
 
             for msg_stub in results.get("messages", []):
                 msg = self._execute_with_retry(
-                    lambda message_id=msg_stub["id"]: self._service.users()
-                    .messages()
-                    .get(userId="me", id=message_id, format="full")
-                    .execute()
+                    lambda message_id=msg_stub["id"]: (
+                        self._service.users()
+                        .messages()
+                        .get(userId="me", id=message_id, format="full")
+                        .execute()
+                    )
                 )
                 yield self._parse_message(msg)
 
@@ -351,11 +354,15 @@ def create_backend(config: MailboxConfig) -> MailboxBackend:
     """Factory function to create appropriate backend."""
     if config.type == "gmail":
         if config.credentials_file is None:
-            raise ValueError("Missing 'credentials_file' for Gmail mailbox. Add it to your config TOML.")
+            raise ValueError(
+                "Missing 'credentials_file' for Gmail mailbox. Add it to your config TOML."
+            )
         return GmailBackend(config.credentials_file)
     elif config.type == "imap":
         if config.host is None or config.username is None or config.password is None:
-            raise ValueError("Missing IMAP credentials. Ensure 'host', 'username', and 'password' are set in your config TOML.")
+            raise ValueError(
+                "Missing IMAP credentials. Ensure 'host', 'username', and 'password' are set in your config TOML."
+            )
         return IMAPBackend(
             host=config.host,
             username=config.username,
